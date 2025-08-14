@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELORA COFFEE</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- AOS Animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #F5E6D3;
+      color: #3B2F2F;
+    }
+    .navbar {
+      background-color: #3B2F2F;
+    }
+    .nav-link {
+      color: #F5E6D3;
+    }
+    .nav-link:hover {
+      color: #C7A17A;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="bg-[#3B2F2F]/80 backdrop-blur-md text-white fixed w-full z-50 shadow-lg animate-fade-slide-down">
+  <div class="max-w-7xl mx-auto px-6 py-3 md:py-4 flex flex-col md:flex-row md:items-center md:justify-between">
+    
+    <!-- Logo & Brand -->
+    <div class="flex flex-col items-center md:flex-row md:items-center md:space-x-4 fade-in-brand">
+      <img src="assets/logo.png" alt="Velora Coffee Logo" class="h-16 md:h-24 w-auto object-contain">
+      <span class="text-2xl md:text-4xl font-bold tracking-wider leading-none mt-2 md:mt-0">VELORA COFFEE</span>
+    </div>
+
+    <!-- Desktop Menu -->
+    <nav class="hidden md:flex items-center space-x-8 text-lg mt-3 md:mt-0">
+      <a href="#home" class="hover:text-[#C7A17A] transition">Home</a>
+      <a href="#why-velora" class="hover:text-[#C7A17A] transition">Why Velora</a>
+      <a href="#products" class="hover:text-[#C7A17A] transition">Products</a>
+      <a href="#wholesale" class="hover:text-[#C7A17A] transition">Wholesale</a>
+      <a href="#brewing" class="hover:text-[#C7A17A] transition">Brewing Guides</a>
+      <a href="#contact" class="hover:text-[#C7A17A] transition">Contact</a>
+    </nav>
+
+    <!-- Mobile Menu Button -->
+    <button id="menu-btn" class="md:hidden flex flex-col justify-center items-center space-y-1 mt-3 focus:outline-none">
+      <span class="block w-6 h-0.5 bg-white transition-all duration-300"></span>
+      <span class="block w-6 h-0.5 bg-white transition-all duration-300"></span>
+      <span class="block w-6 h-0.5 bg-white transition-all duration-300"></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="mobile-menu bg-[#3B2F2F]/95 backdrop-blur-md text-white px-6 py-4">
+    <nav class="flex flex-col space-y-4 text-lg items-center">
+      <a href="#home" class="hover:text-[#C7A17A] transition">Home</a>
+      <a href="#why-velora" class="hover:text-[#C7A17A] transition">Why Velora</a>
+      <a href="#products" class="hover:text-[#C7A17A] transition">Products</a>
+      <a href="#wholesale" class="hover:text-[#C7A17A] transition">Wholesale</a>
+      <a href="#brewing" class="hover:text-[#C7A17A] transition">Brewing Guides</a>
+      <a href="#contact" class="hover:text-[#C7A17A] transition">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Navbar Animations -->
+<style>
+  /* Mobile menu animation */
+  .mobile-menu {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.4s ease-in-out;
+  }
+  .mobile-menu.show {
+    max-height: 500px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Hamburger to X animation */
+  .open span:nth-child(1) {
+    transform: rotate(45deg) translateY(8px);
+  }
+  .open span:nth-child(2) {
+    opacity: 0;
+  }
+  .open span:nth-child(3) {
+    transform: rotate(-45deg) translateY(-8px);
+  }
+
+  /* Brand fade-in effect */
+  @keyframes fadeSlideUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in-brand {
+    animation: fadeSlideUp 1.2s ease-out forwards;
+  }
+</style>
+
+<!-- Navbar Script -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const menuBtn = document.getElementById("menu-btn");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  menuBtn.addEventListener("click", () => {
+    mobileMenu.classList.toggle("show");
+    menuBtn.classList.toggle("open");
+  });
+});
+</script>
+
+
+
+
+<!-- Hero Section -->
+<section id="home" class="h-screen flex items-center justify-center text-center bg-cover bg-center" 
+  style="background-image: url('assets/coffee-beans.jpg');" data-aos="fade-up">
+  <div class="bg-black bg-opacity-50 p-8 rounded-lg">
+    <h1 class="text-4xl md:text-6xl font-bold text-white mb-4">WELCOME TO VELORA COFFEE</h1>
+    <p class="text-lg text-white mb-6">Experience the rich aroma and taste of premium coffee beans.</p>
+    <a href="#products" class="bg-[#C7A17A] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#a88663] transition">Shop Now</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="scroll-mt-24 py-16 bg-[#F5E6D3]" data-aos="fade-up">
+  <div class="max-w-6xl mx-auto px-4">
+    <!-- Heading -->
+    <div class="text-center mb-12 max-w-3xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-3 text-[#3B2F2F]">Our Journey from Coorg to Your Cup</h2>
+      <p class="text-[#C7A17A] text-lg">Discover the story behind every bean we roast</p>
+    </div>
+
+    <!-- Content -->
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <!-- Image with label -->
+      <div class="relative">
+        <div class="bg-[#F5E6D3] rounded-3xl overflow-hidden shadow-xl border border-[#C7A17A]">
+          <img src="assets/plantation.jpg" alt="Coorg Coffee Plantation" class="w-full h-auto">
+        </div>
+        <div class="absolute -bottom-6 -left-6 bg-[#3B2F2F] text-white p-4 rounded-2xl shadow-lg">
+          <p class="font-bold text-lg">1,200+ Acres</p>
+          <p class="text-sm">of sustainable farms</p>
+        </div>
+      </div>
+
+      <!-- Text content -->
+      <div>
+        <h3 class="text-2xl font-bold mb-4 text-[#3B2F2F]">The Coorg Connection</h3>
+        <p class="text-[#3B2F2F] mb-5 leading-relaxed">
+          Nestled in the misty hills of Karnataka, Coorg is India's coffee heartland. We’ve built direct relationships
+          with family-owned farms, ensuring every bean tells a story of tradition and care.
+        </p>
+
+        <div class="bg-[#FFF9F3] p-6 rounded-2xl border-l-4 border-[#C7A17A] mb-5">
+          <h4 class="text-xl font-semibold mb-3 text-[#3B2F2F]">Our Sourcing Philosophy</h4>
+          <ul class="space-y-2 text-[#3B2F2F]">
+            <li>• Direct partnerships with 42 Coorg farming families since 2010</li>
+            <li>• Organic certification with zero chemical pesticides</li>
+            <li>• Living wages 30% above regional average</li>
+            <li>• Water conservation through natural processing methods</li>
+          </ul>
+        </div>
+
+        <p class="text-[#3B2F2F] leading-relaxed">
+          We roast in small batches to highlight notes of dark chocolate, caramel, and a hint of citrus—Coorg’s signature taste.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY VELORA -->
+<section id="why-velora" class="relative bg-[#C7A17A] py-16 px-8 overflow-hidden" data-aos="fade-up">
+  
+  <!-- Background Pattern -->
+  <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: url('assets/coffee-pattern.png'); background-size: 300px; background-repeat: repeat;"></div>
+  
+  <div class="relative max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+    
+    <!-- Left Image -->
+    <div class="rounded-3xl overflow-hidden shadow-xl">
+      <img src="assets/why-velora.jpeg" alt="Why Choose Velora Coffee" class="w-full h-full object-cover">
+    </div>
+
+    <!-- Right Text -->
+    <div>
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Why Velora</h2>
+      <p class="text-lg text-white mb-6">
+        At Velora Coffee, we believe coffee is more than a beverage — it’s an experience. 
+        Our beans are sourced directly from the lush estates of Coorg, roasted in small batches, 
+        and delivered fresh to ensure every cup bursts with aroma and flavor.
+      </p>
+      <ul class="space-y-3 text-white font-medium">
+        <li>• 100% ethically sourced coffee</li>
+        <li>• Freshly roasted in small batches</li>
+        <li>• Signature flavor profile with rich notes</li>
+        <li>• Trusted by cafés and coffee lovers alike</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- PRODUCTS -->
+<section id="products" class="py-16 px-8 bg-[#F5E6D3]" data-aos="fade-up">
+  <h2 class="text-3xl font-bold text-center mb-8">Our Products</h2>
+  <div class="grid md:grid-cols-4 gap-8 max-w-6xl mx-auto">
+    
+    <!-- Espresso Blend -->
+    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+      <img src="assets/product-espresso.jpg" alt="Signature Espresso Blend" class="w-full h-56 object-cover">
+      <div class="p-4">
+        <h3 class="text-xl font-semibold mb-2">Espresso Blend</h3>
+        <p class="text-gray-600 mb-4">Rich and bold flavor perfect for espresso lovers.</p>
+        <span class="font-bold text-[#3B2F2F]">₹499 / 250g</span>
+        <a href="https://wa.me/918989737306?text=Hi%2C%20I%20want%20to%20order%20Espresso%20Blend" 
+           target="_blank" 
+           class="mt-4 block w-full text-center bg-[#3B2F2F] text-white py-2 rounded-lg hover:bg-[#2A1F1F] active:scale-95 transition-all duration-200">
+          Buy Now
+        </a>
+      </div>
+    </div>
+
+    <!-- Filter Coffee -->
+    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+      <img src="assets/product-Filter.jpg" alt="Filter Coffee" class="w-full h-56 object-cover">
+      <div class="p-4">
+        <h3 class="text-xl font-semibold mb-2">Filter Coffee</h3>
+        <p class="text-gray-600 mb-4">Smooth and balanced for everyday enjoyment.</p>
+        <span class="font-bold text-[#3B2F2F]">₹549 / 250g</span>
+        <a href="https://wa.me/918989737306?text=Hi%2C%20I%20want%20to%20order%20Filter%20Coffee" 
+           target="_blank" 
+           class="mt-4 block w-full text-center bg-[#3B2F2F] text-white py-2 rounded-lg hover:bg-[#2A1F1F] active:scale-95 transition-all duration-200">
+          Buy Now
+        </a>
+      </div>
+    </div>
+
+    <!-- Premium Microlot -->
+    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+      <img src="assets/product-microlot.jpg" alt="Premium Microlot" class="w-full h-56 object-cover">
+      <div class="p-4">
+        <h3 class="text-xl font-semibold mb-2">Premium Microlot</h3>
+        <p class="text-gray-600 mb-4">Full flavor without the caffeine kick.</p>
+        <span class="font-bold text-[#3B2F2F]">₹699 / 250g</span>
+        <a href="https://wa.me/918989737306?text=Hi%2C%20I%20want%20to%20order%20Premium%20Microlot" 
+           target="_blank" 
+           class="mt-4 block w-full text-center bg-[#3B2F2F] text-white py-2 rounded-lg hover:bg-[#2A1F1F] active:scale-95 transition-all duration-200">
+          Buy Now
+        </a>
+      </div>
+    </div>
+
+    <!-- French Roast -->
+    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+      <img src="assets/product-french.jpg" alt="French Roast" class="w-full h-56 object-cover">
+      <div class="p-4">
+        <h3 class="text-xl font-semibold mb-2">French Roast</h3>
+        <p class="text-gray-600 mb-4">Intensely bold with smoky, dark notes.</p>
+        <span class="font-bold text-[#3B2F2F]">₹599 / 250g</span>
+        <a href="https://wa.me/918989737306?text=Hi%2C%20I%20want%20to%20order%20French%20Roast" 
+           target="_blank" 
+           class="mt-4 block w-full text-center bg-[#3B2F2F] text-white py-2 rounded-lg hover:bg-[#2A1F1F] active:scale-95 transition-all duration-200">
+          Buy Now
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Wholesale -->
+<section id="wholesale" class="bg-[#C7A17A] py-16 px-8" data-aos="fade-up">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+    
+    <!-- Image -->
+    <div class="overflow-hidden rounded-2xl shadow-lg">
+      <img src="assets/wholesale.jpeg" alt="Velora Coffee Wholesale" class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-500">
+    </div>
+    
+    <!-- Text -->
+    <div class="text-white">
+      <h2 class="text-3xl font-bold mb-6">Wholesale</h2>
+      <p class="text-lg mb-6">
+        Partner with Velora Coffee to bring exceptional coffee to your café, restaurant, or business.  
+        We offer competitive pricing, flexible order sizes, and full support to ensure your customers 
+        get the perfect brew every time.
+      </p>
+      <p class="font-semibold">
+        📩 Contact us through the form below or  
+        <a href="https://wa.me/918989737306" target="_blank" class="underline hover:text-[#3B2F2F] transition-colors">chat on WhatsApp</a>.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- Brewing Guides -->
+<section id="brewing-guides" class="bg-[#F5E6D3] py-16 px-8" data-aos="fade-up">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+    
+    <!-- Image -->
+    <div class="rounded-lg overflow-hidden shadow-lg">
+      <img src="assets/brewing.png" alt="Brewing Guides" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+    </div>
+    
+    <!-- Text -->
+    <div>
+      <h2 class="text-3xl font-bold text-[#3B2F2F] mb-4">Brewing Guides</h2>
+      <p class="text-[#3B2F2F] text-lg mb-6">
+        Whether you're using a French press, pour-over, or espresso machine, our brewing guides help you extract the perfect cup every time. 
+        Step-by-step instructions ensure consistent, delicious results, just like your favorite café.
+      </p>
+      <a href="#contact" class="inline-block bg-[#3B2F2F] text-white px-6 py-3 rounded-lg hover:bg-[#2A1F1F] transition-all">
+        Learn More
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact" class="py-16 px-8 bg-[#F5E6D3]" data-aos="fade-up">
+  <h2 class="text-3xl font-bold text-center mb-8">Contact Us</h2>
+  
+  <form id="contactForm" action="https://formspree.io/f/xwpqzobr" method="POST" class="max-w-lg mx-auto bg-white p-6 rounded-lg shadow-lg">
+    <label class="block mb-4">
+      <span class="text-[#3B2F2F] font-semibold">Your Name</span>
+      <input type="text" name="name" required class="mt-1 block w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C7A17A]">
+    </label>
+    <label class="block mb-4">
+      <span class="text-[#3B2F2F] font-semibold">Your Email</span>
+      <input type="email" name="_replyto" required class="mt-1 block w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C7A17A]">
+    </label>
+    <label class="block mb-4">
+      <span class="text-[#3B2F2F] font-semibold">Message</span>
+      <textarea name="message" rows="4" required class="mt-1 block w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C7A17A]"></textarea>
+    </label>
+
+    <!-- Ripple + Click Animation Button -->
+    <button type="submit" 
+      class="relative overflow-hidden w-full bg-[#3B2F2F] text-white py-3 rounded-lg hover:bg-[#2A1F1F] transition-all transform active:scale-95 mb-4">
+      <span class="relative z-10">Send Message</span>
+    </button>
+
+    <!-- WhatsApp Contact Button -->
+    <a href="https://wa.me/918989737306" target="_blank"
+      class="flex items-center justify-center gap-2 w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition-all transform active:scale-95">
+      <img src="assets/whatsapp-icon.png" alt="WhatsApp" class="w-5 h-5">
+      Chat on WhatsApp
+    </a>
+  </form>
+
+  <!-- Toast Success Message -->
+  <div id="successToast" class="fixed left-1/2 -translate-x-1/2 bottom-10 opacity-0 translate-y-4 transition-all duration-700 ease-out 
+    bg-[#3B2F2F] text-[#F5E6D3] px-6 py-3 rounded-lg shadow-lg font-semibold flex items-center gap-2 z-50">
+    <img src="assets/coffee-bean.png" alt="Coffee Bean" class="w-5 h-5 animate-spin-slow">
+    <span>Thank you! Your message has been sent.</span>
+  </div>
+</section>
+
+<style>
+/* Slow spin for coffee bean */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 4s linear infinite;
+}
+
+/* Ripple Effect */
+button {
+  position: relative;
+  overflow: hidden;
+}
+button::after {
+  content: "";
+  position: absolute;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+  transform: scale(0);
+  animation: none;
+}
+button:active::after {
+  left: var(--x);
+  top: var(--y);
+  animation: ripple 0.6s linear;
+}
+@keyframes ripple {
+  to {
+    transform: scale(15);
+    opacity: 0;
+  }
+}
+</style>
+
+<!-- JavaScript for toast + ripple animation -->
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const form = e.target;
+  fetch(form.action, {
+    method: form.method,
+    body: new FormData(form),
+    headers: { 'Accept': 'application/json' }
+  }).then(response => {
+    if (response.ok) {
+      const toast = document.getElementById("successToast");
+      toast.style.opacity = "1";
+      toast.style.transform = "translateY(0)";
+      form.reset();
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(-10px)";
+      }, 5000);
+    } else {
+      alert("Oops! There was a problem sending your message.");
+    }
+  }).catch(error => {
+    alert("Error: " + error);
+  });
+});
+
+// Ripple Effect Coordinates
+document.querySelectorAll("button[type='submit']").forEach(button => {
+  button.addEventListener("click", function (e) {
+    const rect = this.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    this.style.setProperty("--x", x + "px");
+    this.style.setProperty("--y", y + "px");
+  });
+});
+</script>
+
+
+
+<!-- Footer -->
+<footer class="bg-[#2a2323] py-6 text-center text-white">
+  <p>&copy; 2025 Velora Coffee. All rights reserved.</p>
+</footer>
+
+<!-- Scripts -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 600, once: true });
+  // Mobile Menu Toggle
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+</script>
+
+</body>
+</html>
+
